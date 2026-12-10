@@ -100,6 +100,14 @@ async function walk(dir, files = []) {
   return files;
 }
 
+const glossaryPath = path.join(root, "data", "glossary.md");
+const glossary = await readFile(glossaryPath, "utf8");
+if (!glossary.includes("## 術語小辭典")) fail("glossary.md 缺少「術語小辭典」");
+if (!glossary.includes("## 指令小辭典")) fail("glossary.md 缺少「指令小辭典」");
+for (const needle of ["終端機", "binding", "migration", "prepared statement", "SQL injection", "--local", "--remote", "wrangler.jsonc", "pwd", "npx wrangler d1", "secret put"]) {
+  if (!glossary.includes(needle)) fail(`glossary.md 缺少「${needle}」`);
+}
+
 const files = await walk(root);
 for (const file of files) {
   const text = await readFile(file, "utf8");

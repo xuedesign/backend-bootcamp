@@ -5,6 +5,7 @@ dist/
 
 # 由 Pug / Markdown 產生的頁面，請改 data/ 與 src/templates/
 /index.html
+/glossary.html
 /lessons/
 /quizzes/
 

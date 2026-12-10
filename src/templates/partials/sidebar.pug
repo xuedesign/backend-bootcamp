@@ -6,6 +6,11 @@ nav#course-nav.sidebar(popover="auto" aria-label="課程目錄")
         span.brand__name 後端闖關
         span.brand__sub 一個月的 Worker 與資料庫
     button.sidebar__close(type="button" data-nav-close) 關閉目錄
+  p.sidebar__glossary
+    if currentGlossary
+      a(href="/glossary.html" aria-current="page") 術語與指令小辭典
+    else
+      a(href="/glossary.html") 術語與指令小辭典
   .side-progress
     p.side-progress__label
       span 進度

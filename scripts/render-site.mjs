@@ -327,9 +327,24 @@ export async function renderSite() {
   });
   await writeIfChanged(path.join(root, "index.html"), home);
 
+  const glossaryRaw = await readFile(path.join(root, "data", "glossary.md"), "utf8");
+  const glossaryBody = matter(glossaryRaw).content;
+  const glossaryRendered = await renderMarkdown(glossaryBody);
+  const glossaryPage = compile("glossary.pug")({
+    ...shared,
+    title: "術語與指令小辭典 · 後端闖關",
+    currentGlossary: true,
+    glossaryHtml: glossaryRendered.html,
+  });
+  const glossaryFile = path.join(root, "glossary.html");
+  await writeIfChanged(glossaryFile, glossaryPage);
+
   const lessonTemplate = compile("lesson.pug");
   const quizTemplate = compile("quiz.pug");
-  const input = { index: path.join(root, "index.html") };
+  const input = {
+    index: path.join(root, "index.html"),
+    glossary: path.join(root, "glossary.html"),
+  };
 
   for (const lesson of renderedLessons) {
     const week = weeks.find((item) => item.id === lesson.week);

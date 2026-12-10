@@ -58,6 +58,8 @@ block main
               ul
                 each goal in lesson.goals
                   li= goal
+            p.rail-glossary
+              a(href="/glossary.html") 看不懂的詞或指令，翻小辭典
           .prose!= lesson.handoutHtml
         label.complete
           input(type="checkbox" data-complete=lesson.id)
