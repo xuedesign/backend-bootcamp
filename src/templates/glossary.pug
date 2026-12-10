@@ -1,0 +1,9 @@
+extends layout.pug
+
+block main
+  article.reference
+    header.lesson-hero
+      p.kicker 隨時可翻 · 不必解鎖
+      h1 術語與指令小辭典
+      p.lede 一個詞一句人話，一道指令說明它在改本機還是雲端。課文裡第一次遇到時，還會再拆一次。
+    .prose.prose--reference!= glossaryHtml

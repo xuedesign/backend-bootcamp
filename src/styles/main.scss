@@ -304,6 +304,28 @@ html.nav-docked .sidebar__close {
   font-size: 0.68rem;
 }
 
+.sidebar__glossary {
+  margin: 0.15rem 0 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.sidebar__glossary a {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.rail-glossary {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.rail-glossary a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .side-progress__label,
 .progress-widget__label {
   display: flex;
@@ -1219,7 +1241,10 @@ h1 {
 }
 
 .prose table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   font-size: 0.92rem;
 }
@@ -1229,6 +1254,16 @@ h1 {
   border: 1px solid var(--line);
   padding: 0.4rem 0.5rem;
   text-align: start;
+  vertical-align: top;
+}
+
+.prose--reference h2 {
+  counter-increment: none;
+}
+
+.prose--reference h2::before {
+  content: none;
+  display: none;
 }
 
 .pager {

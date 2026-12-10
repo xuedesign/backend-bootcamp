@@ -5,7 +5,7 @@ order: 1
 title: Headless CMS 入門
 date: "2026-11-30"
 weekday: 一
-minutes: 50
+minutes: 55
 exerciseMinutes: 30
 summary: 客戶要自己改最新消息時，用 Headless CMS 餵給靜態網站，並分清唯讀 token 與管理 token。
 goals:
@@ -14,9 +14,9 @@ goals:
   - 分辨建置時抓資料與瀏覽器抓資料，並知道發布後如何觸發 Pages 重新佈署
 ---
 
-主線四週你做出了留言板：規則在 Worker，資料在 D1，頁面用 `fetch` 跟自己的 API 說話。接案時還有另一種常見需求。企業官網、活動網站的「最新消息」幾乎沒有權限規則，客戶只是想自己改標題與日期，又不想請你每次打開 Pug。
+主線四週你做出了留言板：規則在 Worker，資料在 D1，頁面用 `fetch` 跟自己的 API 說話。接案時還有另一種常見需求。企業官網、活動網站的「最新消息」幾乎沒有權限規則。客戶只是想自己改標題與日期，又不想請你每次打開 Pug。
 
-這一課談 **Headless CMS**。它是給內容用的後台。網站仍然是你熟悉的 Pug、Scss、Vite，佈署在 Cloudflare Pages。
+這一課談 **Headless CMS**。它是給內容用的後台。網站仍然是你熟悉的 Pug、Scss、Vite，佈署在 Cloudflare Pages。詞條在 [術語與指令小辭典](/glossary.html)。
 
 ## 用生活例子理解
 
@@ -26,7 +26,7 @@ goals:
 - **Headless CMS** 只開廚房的出菜口。後台負責內容，端出來的是 JSON。用餐區（你的靜態頁）要自己擺盤。Headless 的字面意思是「沒有頭」：它不負責網站長什麼樣子。
 - **自己寫的 API**（本課程的 Worker 加 D1）是你自建的廚房。留言要認得是誰、能不能刪，這種規則適合放在這裡。
 
-> 生活比喻：最新消息像每日特餐看板。你不需要為了換一行字，就再開一間會記帳、會發手環的廚房。看板後面有人換紙就好。留言板才需要手環。
+> 最新消息像每日特餐看板。你不需要為了換一行字，就再開一間會記帳、會發手環的廚房。看板後面有人換紙就好。留言板才需要手環。
 
 可以放在一起：官網文案走 CMS，留言或報名走 Worker。不要因為 CMS 也有 API，就把密碼與權限塞進 CMS。
 
@@ -44,15 +44,15 @@ goals:
 
 ### Strapi
 
-文件：[REST API](https://docs.strapi.io/cms/api/rest)。可以自架，官方也有 Strapi Cloud。自架要自己負擔伺服器；代管價格看官網。客戶登入後台填表。內容型別預設是私有的，要開放讀取才叫得到。網站可以是靜態的，Strapi 本身要一台一直開著的服務。
+文件：[REST API](https://docs.strapi.io/cms/api/rest)。可以自架，官方也有 Strapi Cloud。自架要自己負擔伺服器。代管價格看官網。客戶登入後台填表。內容型別預設是私有的，要開放讀取才叫得到。網站可以是靜態的。Strapi 本身要一台一直開著的服務。
 
 ### Directus
 
-文件：[自架說明](https://directus.com/docs/self-hosting/overview)。可以自架（官方用 Docker），也有 Directus Cloud。授權是 MSCL：核心額度不必另付授權費，較高額度才要，主機費用另計，數字看授權頁。客戶也是填表。沒登入的請求走 Public 角色，預設沒有權限。網站可靜態，Directus 要自己的伺服器。
+文件：[自架說明](https://directus.com/docs/self-hosting/overview)。可以自架（官方用 Docker），也有 Directus Cloud。授權是 MSCL：核心額度不必另付授權費，較高額度才要，主機費用另計，數字看授權頁。客戶也是填表。沒登入的請求走 Public 角色，預設沒有權限。網站可靜態。Directus 要自己的伺服器。
 
 ### Sanity
 
-文件：[Query API](https://www.sanity.io/docs/http-reference/query)。內容放在官方的 Content Lake。編輯用的 Studio 可放在 `*.sanity.studio`，也可自己佈署。有可以開始用的免費方案，用量與價格以官網為準。欄位由你用程式定義，客戶填那些欄位。瀏覽器讀取要在專案裡允許來源；建置時抓則沒有這道限制。
+文件：[Query API](https://www.sanity.io/docs/http-reference/query)。內容放在官方的 Content Lake。編輯用的 Studio 可放在 `*.sanity.studio`，也可自己佈署。有可以開始用的免費方案，用量與價格以官網為準。欄位由你用程式定義，客戶填那些欄位。瀏覽器讀取要在專案裡允許來源。建置時抓則沒有這道限制。
 
 ### Contentful
 
@@ -60,7 +60,7 @@ goals:
 
 ### Decap CMS
 
-文件：[簡介](https://decapcms.org/docs/intro/)。不另外架內容伺服器。編輯器是網站裡的一頁，存檔就是 Git 提交。軟體本身開源；Git 平台的限制看你用的那一家。表單直白，但客戶要登入 Git，審核流程會開一張請你合併的更新。這套最貼近你現在的 Pug 與 Pages：推上 `main` 就重建。
+文件：[簡介](https://decapcms.org/docs/intro/)。不另外架內容伺服器。編輯器是網站裡的一頁，存檔就是 Git 提交。軟體本身開源。Git 平台的限制看你用的那一家。表單直白，但客戶要登入 Git。審核流程會開一張請你合併的更新。這套最貼近你現在的 Pug 與 Pages：推上 `main` 就重建。
 
 Strapi 5 的清單是 `GET /api/news-items?sort=publishedAt:desc`，欄位在 `data` 的第一層（`item.title`）。舊教學若寫 `item.attributes.title`，那是第 4 版。
 
@@ -70,14 +70,61 @@ Decap 沒有另一支給網頁 `fetch` 的內容 API。內容就是專案裡的�
 
 ## 動手做
 
-大約 30 分鐘。不必先註冊 CMS。我們借 Contentful 文件裡的公開範例空間，把「請求、檢查狀態、畫上頁面」走完。那個空間裝的是示範條目，不是新聞；欄位對應的動作，和你以後接「最新消息」是同一件事。
+大約 30 分鐘。不必先註冊 CMS。我們借 Contentful 文件裡的公開範例空間，把「請求、檢查狀態、畫上頁面」走完。那個空間裝的是示範條目，不是新聞。欄位對應的動作，和你以後接「最新消息」是同一件事。
 
 1. 新建一個資料夾，放入下一節的 `index.html` 與 `news.js`。
-2. 在該資料夾執行 `npx serve`，用終端機印出的 `http://` 網址打開。不要用 `file://`，否則 `fetch` 常常直接失敗。
+2. 在**那個資料夾**執行下面的 `npx serve`。用終端機印出的 `http://` 網址打開。不要用檔案總管直接點 HTML。那種網址是 `file://`，`fetch` 常常直接失敗。
 3. 畫面上應出現清單。DevTools 的 Network 裡，那筆請求是 `GET`，狀態 `200`，主機是 `cdn.contentful.com`。
 4. 打開 `news.js` 的 `toItem`，把 `summary` 改成讀 `entry.fields.color`，存檔並重新整理。清單第二行應出現顏色。這就是日後改讀 `title`、`summary` 的同一個動作。
 5. 在筆記寫下兩行：若內容型別叫 `news`，`content_type` 改成什麼；若要依發布時間由新到舊，`order` 改成什麼。答案在案例的註解裡。
 6. 看完 `news.js`，確認檔案裡只有文件公開的唯讀 token。沒有任何能新增或修改內容的 token。
+
+### 確認資料夾並打開網頁
+
+```bash
+pwd
+ls
+```
+
+| 片段 | 意思 | 像什麼 |
+| --- | --- | --- |
+| `pwd` | 印出你在哪個資料夾 | 看門牌 |
+| `ls` | 列出檔名 | 看抽屜 |
+
+**預期會看到：** `index.html` 與 `news.js`。若看不到，先 `cd` 進去。`cd` 是走進去，後面接資料夾名字。
+
+```bash
+npx serve
+```
+
+| 片段 | 意思 | 像什麼 |
+| --- | --- | --- |
+| `npx` | 暫時借用一個工具，不必先裝進整個電腦 | 跟工作室借一台投影機 |
+| `serve` | 把這一層的檔案變成一個本機小網站 | 在家裡把作品集打開給瀏覽器看 |
+
+**改什麼：** 不改你的檔案，不上雲。它只是佔住一個本機網址，直到你按 `Ctrl` 與 `C`。
+
+**預期會看到：** 一行 `http://localhost:` 加上埠號。用那個網址打開。若清單是空的目錄、沒有你的標題，代表你站錯資料夾。
+
+### 建置時那一道（先認識，今天不必對這個小練習執行）
+
+客戶官網若在「建置的時候」抓 CMS，Pages 跑的是：
+
+```bash
+npm run build
+```
+
+| 片段 | 意思 | 像什麼 |
+| --- | --- | --- |
+| `npm` | 套件工具 | 工具店 |
+| `run` | 去 `package.json` 找腳本 | 按快捷鍵 |
+| `build` | 把網站編成靜態檔，例如 `dist/` | 把展覽印成可以掛出去的成品 |
+
+**改什麼：** 在執行這道指令的那台機器上產生靜態檔。它不會自動開一個公開網址。Pages 在雲端建置時也是跑建置指令。內容若在建置當下才抓，客戶稍後按發布，頁面不會自己變，除非再走一次建置（見下面的 Deploy Hook）。
+
+### 你剛剛做了什麼
+
+你用一個本機小網站，向公開的唯讀 API 要到清單，並畫在頁面上。你沒有拿到能改內容的鑰匙。
 
 ## 案例
 
@@ -99,6 +146,8 @@ Decap 沒有另一支給網頁 `fetch` 的內容 API。內容就是專案裡的�
   </body>
 </html>
 ```
+
+`./news.js` 的 `./` 是「跟這份 HTML 同一層」。
 
 `loadNews` 組出 Content Delivery API 的網址。文件規定清單路徑是：
 
@@ -230,8 +279,8 @@ Deploy Hook 的網址沒有另外的密碼。知道網址的人就能觸發建�
 
 token 是一把鑰匙，不是「接 API 用的裝飾」。
 
-- **唯讀 token** 只能讀已發布、你允許它看的內容。Contentful 的 Content Delivery API 就是唯讀。Sanity 的公開 dataset，已發布內容可以不帶 token；私人 dataset 才需要一把只能讀的 token。
-- **管理 token** 可以新增、修改、刪除。Contentful 的 Content Management API 用的個人 token，權限跟那位使用者一樣大。Sanity 的文件寫明：不要把 access token 放進瀏覽器裡的 JavaScript；若那把鑰匙還能寫入，等於誰都能改你的內容。
+- **唯讀 token** 只能讀已發布、你允許它看的內容。Contentful 的 Content Delivery API 就是唯讀。Sanity 的公開 dataset，已發布內容可以不帶 token。私人 dataset 才需要一把只能讀的 token。
+- **管理 token** 可以新增、修改、刪除。Contentful 的 Content Management API 用的個人 token，權限跟那位使用者一樣大。Sanity 的文件寫明：不要把 access token 放進瀏覽器裡的 JavaScript。若那把鑰匙還能寫入，等於誰都能改你的內容。
 - 唯讀 token 放進 `news.js`，仍然等於公開。任何人都能用它讀取這把鑰匙看得到的東西。所以它只能對準本來就想公開的最新消息。
 - 有寫入權限的 token 不能出現在 Pug、前端腳本，也不能放進 Vite 會打包的環境變數。以 `VITE_` 開頭的變數會進到瀏覽器。建置用的秘密放在 Pages 的環境變數，給 Node 腳本讀，不要加 `VITE_`。
 - Strapi 與 Directus 預設不對路人開放。若你打開 Public 的讀取，那份清單就和唯讀 token 一樣，是公開的。
@@ -245,12 +294,13 @@ token 是一把鑰匙，不是「接 API 用的裝飾」。
 - 把 Deploy Hook 網址提交進專案。那組網址本身就是權限。
 - 抄到 Strapi 第 4 版的 `attributes`，在第 5 版讀到 `undefined`。
 - 用 `innerHTML` 貼上 CMS 的標題。標題是資料，不是網頁。
+- 在沒有 `index.html` 的資料夾執行 `npx serve`，然後以為 API 壞了。先 `ls`。
 
 ## 重點回顧
 
 - Headless CMS 管內容，不管版面。版面仍是你的 Pug 與 Scss。
 - 最新消息適合 CMS。要登入與權限的功能，繼續用 Worker 與 D1。
-- 自架的 Strapi、Directus 要一台服務；Sanity、Contentful 的內容在官方那邊；Decap 把內容寫回 Git。
+- 自架的 Strapi、Directus 要一台服務。Sanity、Contentful 的內容在官方那邊。Decap 把內容寫回 Git。
 - 瀏覽器抓得到最新，但要處理 CORS，而且只能放唯讀鑰匙。建置時抓得到靜態頁，更新要靠 Deploy Hook 或 Git 提交。
 - 能寫入的 token，以及 Deploy Hook 網址，都不進前端、不進 Git。
 
