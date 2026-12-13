@@ -1,6 +1,6 @@
 # 期末留言板
 
-同一支 Worker 提供頁面與 API。留言在 D1，登入手環在 KV，匯出的 JSON 在 R2。密碼只存 PBKDF2 雜湊。
+同一支 Worker 提供頁面與 API。留言在 D1，登入權杖（session）在 KV，匯出的 JSON 在 R2。密碼只存 PBKDF2 雜湊。
 
 ## 本機
 
