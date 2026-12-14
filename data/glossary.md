@@ -1,16 +1,16 @@
 這一頁不用解鎖。課文裡每個新詞第一次出現時也會用一句話解釋；這裡是總表，方便你回頭查。
 
-先記一件最容易搞混的事。**本機**是你這台電腦。**雲端**是 Cloudflare 上、別人用網址打得開的那一份。加上 `--local` 的指令只改電腦裡的練習檔，不會建立雲端資料庫，也不會把雲端資料庫下載下來。
+先記一件最容易搞混的事。**本機**是你這台電腦。**雲端**是 Cloudflare 上、別人用網址打得開的那一份。加上 `--local` 的指令只改電腦裡的練習檔，不會建立雲端資料庫，也不會把雲端資料庫下載下來。D1 的指令沒加旗標時，預設也是本機；只有加了 `--remote` 才會動到雲端。
 
 ## 路徑三個符號
 
 路徑就是「檔案住在哪裡」的地址。終端機不會幫你看畫面，你要用地址告訴它。
 
-| 寫法 | 意思 | 像什麼 |
+| 寫法 | 意思 | 補充 |
 | --- | --- | --- |
-| `~/` | 你的家目錄，也就是這台電腦登入帳號的主資料夾 | 自己的抽屜櫃，不是整個辦公室 |
-| `./` | 現在站著的這一層。`./src/index.js` 就是「這裡面的 src」 | 你腳下這格地板 |
-| `../` | 上一層資料夾。`cd ..` 就是退回去 | 從房間走回走廊 |
+| `~/` | 你的家目錄，也就是這台電腦登入帳號的主資料夾 | 不是整個電腦，也不是網站的根目錄 |
+| `./` | 現在所在的這一層資料夾。`./src/index.js` 就是「這裡面的 src」 | 可以省略不寫 |
+| `../` | 上一層資料夾。`cd ..` 就是回到上一層 | 可以連續寫，例如 `../../` |
 
 `~/guestbook` 是家目錄裡一個叫 guestbook 的資料夾。它不是網址，也不是 Cloudflare 上的東西。
 
@@ -24,15 +24,15 @@
 
 ### 指令
 
-你在終端機打的一行字，按 Enter 之後電腦就去做。像對工作室助手說「把這一疊影本放到這層抽屜」。
+你在終端機打的一行字，按 Enter 之後電腦就去做。
 
 ### 旗標
 
-指令後面以 `--` 開頭的開關，用來改這一行的行為。`--local` 與 `--remote` 就是旗標。像遙控器上的一個按鈕，不是另一台機器的名字。
+指令後面以 `--` 開頭的開關，用來改這一行的行為。`--local` 與 `--remote` 就是旗標。它只是改變這一行指令的行為，本身不是另一個指令。
 
 ### 資料夾與檔案
 
-資料夾是抽屜，檔案是抽屜裡的紙。指令要在「對的抽屜」裡下。Wrangler 的指令要站在有 `wrangler.jsonc` 的那一層，不是這門課倉庫的最外層。
+資料夾用來分類存放檔案。指令要在「對的資料夾」裡下。Wrangler 的指令要站在有 `wrangler.jsonc` 的那一層，不是這門課倉庫的最外層。
 
 ### Worker
 
@@ -40,19 +40,19 @@
 
 ### wrangler.jsonc
 
-這個 Worker 專案的設定檔。名字、進入點、資料庫綽號都寫在這裡。Wrangler 找不到它，就會說 `No configuration file found`。那代表你站錯資料夾，不是帳號壞了。
+這個 Worker 專案的設定檔。名字、進入點、綁定（binding）都寫在這裡。Wrangler 找不到它，就會說 `No configuration file found`。那代表你站錯資料夾，不是帳號壞了。
 
 ### 綁定（binding）
 
-設定檔幫某個資源取的綽號。D1 的綁定若叫 `DB`，程式裡就寫 `env.DB`。像對講機的頻道名稱，不是倉庫的街道地址。程式不寫資料庫網址。
+設定檔幫某個資源取的名字，也就是程式裡用來稱呼這個資源的名字。套用這門課的餐廳比喻：綁定是廚房對冰箱（D1）的稱呼。D1 的綁定若叫 `DB`，程式裡就寫 `env.DB`，就是叫「DB 那台冰箱」。程式不寫資料庫網址。
 
 ### env
 
-平台交給你的袋子，裡面放綁定與環境變數。`env.DB` 是資料庫的綽號，`env.PEPPER` 是秘密香料。袋子的內容在本機與雲端可以不同，讀法一樣。
+Worker 執行時，Cloudflare 交給你的程式的物件，裡面放著所有綁定與環境變數。`env.DB` 是 D1 資料庫，`env.PEPPER` 是秘密胡椒。`env` 裡的內容在本機與雲端可以不同，讀法一樣。
 
 ### 環境變數
 
-依「這是本機還是雲端」而可以換成不同值的設定。像布告欄上的營業時間：食譜只寫「看布告欄」，不把時間烙死在牆上。非機密放 `wrangler.jsonc` 的 `vars`。機密不放這裡。
+依「這是本機還是雲端」而可以換成不同值的設定，程式用 `env.名字` 讀，不必把值直接寫死在程式裡。非機密的值放 `wrangler.jsonc` 的 `vars`。機密不放這裡。
 
 ### 秘密（secret）
 
@@ -60,51 +60,51 @@
 
 ### D1
 
-Cloudflare 上的 SQL 資料庫，語法走 SQLite。適合留言、名單、型錄這種「一列一列的帳」。它不是一個你用檔案總管下載下來的檔案。
+Cloudflare 上的 SQL 資料庫，語法走 SQLite。適合留言、名單、型錄這種一列一列的資料。它不是一個你用檔案總管下載下來的檔案。
 
 ### SQLite 與 .sqlite
 
-SQLite 是一種把整本資料庫放在單一檔案裡的做法。本機練習時，Wrangler 會在 `.wrangler` 裡放一個 `.sqlite` 檔。那個檔才是本機帳本。
+SQLite 是一種把整個資料庫放在單一檔案裡的做法。本機練習時，Wrangler 會在專案的 `.wrangler/state/v3/d1/` 裡放一個 `.sqlite` 檔。那個檔就是本機的 D1 資料庫。
 
 ### .wrangler
 
-Wrangler 在專案裡自己產生的本機工作區，裡面有練習用的資料庫檔。它不是雲端，也不該提交到 Git。刪掉它只會清掉你電腦上的練習資料。
+Wrangler 在專案裡自己產生的本機工作區，本機的 D1、KV、R2 資料都在 `.wrangler/state/v3/` 底下。它不是雲端，也不該提交到 Git。刪掉它只會清掉你電腦上的練習資料。
 
 ### schema
 
-表格的格式規定：有哪些表、哪些欄位、哪一欄必填。它還不是客人的留言。像空白表單的欄位名稱，不是已經填好的那一張。
+表格的格式規定：有哪些表、哪些欄位、哪一欄必填。它還不是客人的留言，只規定每一列要有哪些欄位。
 
 ### 資料表、欄位、列
 
-資料表是一整張表。欄位是直的標題（作者、內容）。列是橫的一筆（Ada 的那則留言）。像試算表：直的是欄，橫的是一筆紀錄。
+資料表是一整張表。欄位是直的標題（作者、內容）。列是橫的一筆（Ada 的那則留言）。試算表也是同樣的結構：直的是欄，橫的是一筆紀錄。
 
 ### 主鍵
 
-一列獨一無二的編號，用來指著說「就是這一筆」。像學生證號。名字可以重複，證號不行。
+一列獨一無二的編號，用來指明「就是這一筆」。名字可以重複，主鍵的編號不行。
 
 ### migration（遷移檔）
 
-改表格格式的說明書，是專案裡的 `.sql` 檔，放在 `migrations/`。它不是資料庫。第一份建立表，以後要加欄位就新增下一份，不要塗改已經套用過的舊檔。像裝修圖的修訂編號。
+改表格結構的 `.sql` 檔，放在 `migrations/`。套用這門課的餐廳比喻：遷移檔是冰箱的層架配置圖，只寫層架怎麼擺，本身不存資料，也不是資料庫。第一份建立表，以後要加欄位就新增下一份，不要修改已經套用過的舊檔。這門課的遷移檔是 `0001_create_messages.sql` 和 `0002_users_and_messages.sql`。
 
 ### SQL
 
-對資料庫說的句子。`SELECT` 是讀，`INSERT` 是新增，`UPDATE` 是改，`DELETE` 是刪。管理員很認真：你沒說「只限某一列」，他就可能對整張表動手。
+對資料庫下的指令。`SELECT` 是讀，`INSERT` 是新增，`UPDATE` 是改，`DELETE` 是刪。資料庫會照字面執行：你沒寫「只限某一列」（`WHERE`），`UPDATE` 或 `DELETE` 就會作用在整張表。
 
 ### prepared statement（預備語句）
 
-先把 SQL 句子定稿，空格用 `?` 留下，客人的字用 `bind` 另送。像填空題：客人只能填空格，不能改題目。
+先把 SQL 句子寫好，要放使用者輸入的地方用 `?` 留空，客人的字用 `bind` 另外送進去。資料庫會把填進去的內容當成一個值，不會當成 SQL 語法，所以客人改不了句子本身。
 
 ### SQL injection（SQL 注入）
 
-客人把 SQL 混進輸入，讓原本的句子改意思。像有人在點餐單加一句「並且把檔案櫃打開」。防護是用問號與 `bind`，不是自己把引號拿掉碰運氣。
+客人把 SQL 混進輸入，讓原本的句子改意思，例如讀出或刪掉不該碰的資料。防護是用問號與 `bind`，不是自己把引號拿掉碰運氣。
 
 ### 本機與 --local
 
-只影響你電腦裡的練習帳，檔案在 `.wrangler`。網站訪客看不到。適合每天練習。
+只影響你電腦裡的練習資料庫，也就是 `.wrangler/state/v3/d1/` 裡的 SQLite 檔。網站訪客看不到。適合每天練習。沒加旗標時預設也是本機。
 
 ### 雲端與 --remote
 
-影響 Cloudflare 上那顆正式（或至少是線上）資料庫。佈署出去的 Worker 讀的是這一本。學習時不要手滑打成 `--remote`。
+影響 Cloudflare 上那顆正式（或至少是線上）資料庫。佈署出去的 Worker 讀的是這一顆。只有加了 `--remote` 才會動到雲端；學習時不要手滑打成 `--remote`。
 
 ### CRUD
 
@@ -112,31 +112,31 @@ Wrangler 在專案裡自己產生的本機工作區，裡面有練習用的資�
 
 ### CORS
 
-瀏覽器的規則：網頁與 API 的網址來源不同時，要伺服器點頭，網頁才讀得到回應。終端機的 `curl` 沒有這道規則。像美術館只放行某一台校車，不是門本身鎖死。
+瀏覽器的規則：網頁與 API 的網址來源不同時，要伺服器回覆「允許這個來源」，網頁才讀得到回應。終端機的 `curl` 沒有這道規則。
 
 ### KV
 
-用一把鑰匙換一個值的儲存。適合登入手環這種「一串亂數對一位使用者」。不適合要交叉查詢的帳本。像寄物櫃，不是試算表。
+鍵值儲存（key-value）：用一個鍵（名字）存一段值，之後用同一個鍵取回來。適合登入權杖（session）這種「一串亂數對一位使用者」的資料。不適合要 JOIN 或複雜條件查詢的資料，那種資料放 D1。
 
 ### R2
 
-放檔案的倉庫。圖片、匯出的 JSON 備份放這裡。它不是拿來下 `SELECT ... WHERE` 的資料庫。
+Cloudflare 的檔案儲存。圖片、匯出的 JSON 備份放這裡，放在稱為桶（bucket）的容器裡。它不是拿來下 `SELECT ... WHERE` 的資料庫。
 
-### session 與權杖（token）
+### 登入權杖（session）與 token
 
-權杖是一長串猜不中的亂數，像今天的入場手環。Session 是「這把手環現在對應哪一位」。手環可以作廢，不必把密碼印出來。
+權杖（token）是登入成功後發出的一長串猜不中的亂數，放在瀏覽器的 `HttpOnly` cookie 裡。登入權杖（session）是伺服器上記下的「這把權杖目前對應哪一位使用者」。權杖可以作廢（登出），不必修改密碼。
 
 ### 雜湊、鹽、胡椒
 
-雜湊像絞肉機：同樣的輸入得到同樣的結果，但不能變回原本的密碼。鹽是每位使用者自己的隨機佐料，放在資料庫。胡椒是整座廚房的秘密，放在 secret，不放進資料庫。
+雜湊（hash）是把密碼經過一套固定的計算，變成一串看不出原樣的字：同樣的輸入得到同樣的結果，但不能從結果還原成原本的密碼。鹽（salt）是每位使用者各自的一組隨機字串，跟密碼一起算雜湊，存在資料庫。胡椒（pepper）是整個網站共用的秘密字串，放在 secret，不放進資料庫。
 
 ### 佈署
 
-把程式從你的電腦交到 Cloudflare，讓別人用網址打得開。`wrangler deploy` 是開幕。`wrangler dev` 只是在家裡彩排。
+把程式從你的電腦交到 Cloudflare，讓別人用網址打得開。`wrangler deploy` 是佈署上線。`wrangler dev` 只是在本機練習。
 
 ### Headless CMS
 
-只負責內容、不負責版面的後台。端出來的是 JSON，你的 Pug 與 Scss 自己擺盤。適合客戶自己改最新消息。要登入、要檢查是不是本人的功能，仍用 Worker 與 D1。
+只負責內容、不負責版面的後台。它提供的是 JSON 資料，版面由你的 Pug 與 Scss 決定。適合客戶自己改最新消息。要登入、要檢查是不是本人的功能，仍用 Worker 與 D1。
 
 ### webhook 與 Deploy Hook
 
@@ -150,27 +150,27 @@ Wrangler 在專案裡自己產生的本機工作區，裡面有練習用的資�
 
 ### pwd
 
-印出你現在站的資料夾。像問「我人在哪一層」。不修改任何檔案，不上雲。
+印出你現在所在的資料夾路徑。不修改任何檔案，不上雲。
 
 預期看到一條路徑。你要確認結尾是專案名稱，例如 `03-guestbook-d1`，而不是倉庫最外層的 `backend-bootcamp`。
 
 ### ls
 
-列出這一層有哪些檔案。像打開抽屜看一眼。不修改任何檔案。
+列出目前這一層有哪些檔案和資料夾。不修改任何檔案。
 
 預期看到檔名。要跑 Wrangler 時，清單裡要有 `wrangler.jsonc`。Windows 的 PowerShell 也可以用 `dir`。
 
 ### cd
 
-走進去一個資料夾。`cd examples/03-guestbook-d1` 是從現在這裡，走進 examples 再走進那個專案。`cd ~/guestbook-d1` 是走進家目錄裡的那個資料夾。只改變「你站在哪」，不改檔案內容。
+切換到另一個資料夾。`cd examples/03-guestbook-d1` 是從現在這裡，走進 examples 再走進那個專案。`cd ~/guestbook-d1` 是走進家目錄裡的那個資料夾。只改變「你站在哪」，不改檔案內容。
 
-`cd ..` 的 `..` 是上一層。像從房間走回走廊。
+`cd ..` 的 `..` 是上一層。
 
 走錯了沒關係。再 `pwd` 一次。
 
 ### mkdir
 
-做一個新資料夾。`mkdir node-hello` 會在你現在站的地方做一個叫 node-hello 的空抽屜。只改本機。雲端沒有這件事。
+做一個新資料夾。`mkdir node-hello` 會在你現在所在的資料夾做一個叫 node-hello 的空資料夾。只改本機。雲端沒有這件事。
 
 ### cp
 
@@ -178,17 +178,17 @@ Wrangler 在專案裡自己產生的本機工作區，裡面有練習用的資�
 
 ### cp -R
 
-複製整個資料夾（裡面的檔案一起走）。`-R` 是 recursive，像連內袋一起影印，不是只印封面。
+複製整個資料夾（裡面的檔案一起走）。`-R` 是 recursive，意思是連資料夾裡面的內容一起複製。
 
 ```bash
 cp -R examples/03-guestbook-d1 ~/guestbook-d1
 ```
 
-這行在倉庫最外層執行。它把範例抄到家目錄。不改雲端。抄完要 `cd ~/guestbook-d1`，再 `npm install`。
+這行在倉庫最外層執行。它把範例複製到家目錄。不改雲端。複製完要 `cd ~/guestbook-d1`，再 `npm install`。
 
 ### rm
 
-刪除本機的檔案。終端機通常沒有「復原」。這門課只在一種情況用它：你確定 `pwd` 在練習專案裡、`ls` 看得到 `wrangler.jsonc`，然後丟掉本機練習帳：
+刪除本機的檔案。終端機通常沒有「復原」。這門課只在一種情況用它：你確定 `pwd` 在練習專案裡、`ls` 看得到 `wrangler.jsonc`，然後刪掉本機的練習資料：
 
 ```bash
 rm -r .wrangler
@@ -202,11 +202,11 @@ rm -r .wrangler
 
 ### npm
 
-Node 的套件工具，像工作室的工具店櫃台。它讀 `package.json` 這張購物清單。
+Node 的套件管理工具。它讀 `package.json`，知道這個專案需要哪些套件。
 
 ### npx
 
-先在這個專案的 `node_modules` 找工具來跑；沒有的話可能暫時下載。你不必先把 Wrangler 裝進整個電腦。像跟工作室借印表機，不是買一台回家。
+先在這個專案的 `node_modules` 找工具來跑；沒有的話可能暫時下載。你不必先把 Wrangler 裝進整個電腦。
 
 ### npm init -y
 
@@ -220,7 +220,7 @@ Node 的套件工具，像工作室的工具店櫃台。它讀 `package.json` �
 
 ### npm start
 
-去 `package.json` 的 `scripts.start` 找那一行並執行。像按牆上寫著 start 的快捷鍵。這門課的 Worker 比較常用 `npm run dev`。
+去 `package.json` 的 `scripts.start` 找那一行並執行。這門課的 Worker 比較常用 `npm run dev`。
 
 ### npm run dev
 
@@ -232,7 +232,7 @@ Node 的套件工具，像工作室的工具店櫃台。它讀 `package.json` �
 
 ### npm run build
 
-跑建置腳本，把網站編成靜態檔（這門課網站會得到 `dist/`）。它不會把網站開幕，也不會啟動一個一直開著的伺服器。Pages 在雲端建置時也是跑這一類指令。
+跑建置腳本，把網站編成靜態檔（這門課網站會得到 `dist/`）。它不會佈署網站，也不會啟動一個一直開著的伺服器。Pages 在雲端建置時也是跑這一類指令。
 
 ### npm create cloudflare@latest
 
@@ -248,7 +248,7 @@ Node 的套件工具，像工作室的工具店櫃台。它讀 `package.json` �
 
 ### curl
 
-從終端機送一筆 HTTP 請求。像不用瀏覽器、自己寫一張點餐單送去。`-i` 連狀態碼一起印。`-H` 加一個標頭。`-d` 是送出的本文。
+從終端機送一筆 HTTP 請求，不必開瀏覽器。`-i` 連狀態碼一起印。`-H` 加一個標頭。`-d` 是送出的本文。
 
 它打的是你寫的那個網址。打 `http://localhost:8787` 就是打本機練習站，不是打雲端。瀏覽器才有的 CORS 限制，`curl` 沒有。
 
@@ -256,15 +256,15 @@ Node 的套件工具，像工作室的工具店櫃台。它讀 `package.json` �
 
 在有 `wrangler.jsonc` 的資料夾執行。在你的電腦模擬 Worker。不上雲。
 
-- `npx`：借用這個專案的 Wrangler。
+- `npx`：執行這個專案裡安裝好的 Wrangler。
 - `wrangler`：Cloudflare 的指令列工具。
-- `dev`：開發模式，也就是彩排。
+- `dev`：開發模式，在本機模擬 Worker。
 
 預期看到本機網址。改程式存檔後它通常會自己重載。`No configuration file found` 就是站錯資料夾。
 
 ### npx wrangler deploy
 
-把程式交到 Cloudflare，線上那一版會更新。這是開幕，不是彩排。在專案資料夾執行。需要已經登入 Cloudflare。
+把程式交到 Cloudflare，線上那一版會更新。這是佈署上線，不是本機練習。在專案資料夾執行。需要已經登入 Cloudflare。
 
 預期看到一個 `workers.dev` 網址（或你綁的網域）。那個網址別人才打得開。
 
@@ -278,24 +278,24 @@ Node 的套件工具，像工作室的工具店櫃台。它讀 `package.json` �
 - `create`：新建。
 - `guestbook-db`：你取的資料庫名字。
 
-預期看到 `Successfully created DB`，以及一組 `database_id`。把那組 id 貼進 `wrangler.jsonc`。沒有帳號時可以先跳過，本機練習用設定檔裡的占位 id 加上 `--local` 即可。
+預期看到 `Successfully created DB`，以及一段要加進設定檔的 `d1_databases` 內容，裡面有一組 `database_id`。接著 Wrangler 會問 `Would you like Wrangler to add it on your behalf?`（要不要幫你寫進設定檔）。這門課請輸入 `n` 再按 Enter，自己把 `database_id` 換進 `wrangler.jsonc`，綁定名字維持 `DB`。沒有帳號時可以先跳過，本機練習用設定檔裡的占位 id 加上 `--local` 即可。
 
 ### npx wrangler d1 migrations create guestbook-db create_messages
 
 在專案裡**新增一份空的遷移檔**，名稱類似 `migrations/0001_create_messages.sql`。它不改資料庫，不上雲。你要自己把建表 SQL 貼進那個檔。
 
-- `migrations`：處理說明書，不是帳本。
-- `create`：新增一份說明書檔案。
+- `migrations`：處理遷移檔，遷移檔不是資料庫。
+- `create`：新增一份空的遷移檔。
 - 最後一個字是檔名的題目，不是 SQL。
 
 預期看到 Successfully created Migration，以及檔案路徑。接著用編輯器打開那個 `.sql`。
 
 ### npx wrangler d1 migrations apply guestbook-db --local
 
-把還沒做過的遷移，執行到**本機**那本帳。雲端那顆不會被改，也不會被下載。
+把還沒套用過的遷移檔，執行到**本機**的資料庫（`.wrangler/state/v3/d1/` 裡的 SQLite 檔）。雲端那顆不會被改，也不會被下載。
 
-- `apply`：照說明書施工。
-- `guestbook-db`：資料庫名字，對應設定檔的 `database_name`，不是綁定綽號 `DB`。
+- `apply`：把還沒套用過的遷移檔真正執行到資料庫上。
+- `guestbook-db`：資料庫名字，對應設定檔的 `database_name`，不是綁定名字 `DB`。
 - `--local`：只做在電腦裡的 `.sqlite`。
 
 在有 `wrangler.jsonc` 的資料夾執行。預期會問你要不要繼續，輸入 `y` 再按 Enter。成功後，`.wrangler` 裡會有本機資料庫。再跑一次時，已做過的檔不應再重建表。
@@ -306,7 +306,7 @@ Node 的套件工具，像工作室的工具店櫃台。它讀 `package.json` �
 
 與上一道相同，但對象是**雲端**那顆 D1。佈署前才做。同樣會問你要不要繼續。打 `y` 之前，確認你真的要改線上的表。
 
-它仍不會把雲端資料庫下載下來。它是把 migrations 資料夾裡的說明書，送到雲端執行。
+它仍不會把雲端資料庫下載下來。它是把 `migrations/` 資料夾裡的遷移檔，送到雲端執行。
 
 ### npx wrangler d1 execute guestbook-db --local --command
 
@@ -331,12 +331,12 @@ npx wrangler d1 execute guestbook-db --local --command "SELECT * FROM messages;"
 
 ### npx wrangler kv namespace create SESSIONS
 
-在 Cloudflare **建立一個雲端 KV 空間**。預期印出一組 `id`。把 id 寫進 `wrangler.jsonc` 的 `kv_namespaces`。本機 `wrangler dev` 仍用本機模擬，但設定裡要有這個綁定。
+在 Cloudflare **建立一個雲端 KV 空間**。預期印出一組 `id`，接著 Wrangler 會問 `Would you like Wrangler to add it on your behalf?`（要不要幫你寫進設定檔）。這門課請輸入 `n` 再按 Enter，自己把 id 寫進 `wrangler.jsonc` 的 `kv_namespaces`。本機 `wrangler dev` 仍用本機模擬，但設定裡要有這個綁定。
 
 ### npx wrangler r2 bucket create guestbook-backups
 
-在 Cloudflare **建立一個雲端 R2 桶**（放檔案的倉庫），名字是 `guestbook-backups`。把桶名寫進設定的 `bucket_name`。這不是資料庫。
+在 Cloudflare **建立一個雲端 R2 桶**（存放一組檔案的容器），名字是 `guestbook-backups`。預期印出建立成功的訊息，接著 Wrangler 會問 `Would you like Wrangler to add it on your behalf?`（要不要幫你寫進設定檔）。這門課請輸入 `n` 再按 Enter，自己確認 `wrangler.jsonc` 的 `r2_buckets` 裡 `binding` 是 `BACKUPS`、`bucket_name` 是 `guestbook-backups`。這不是資料庫。
 
 ### npx wrangler tail
 
-跟著看**已經佈署的** Worker 近期紀錄，像站在櫃台後面聽線上那一版在說什麼。本機彩排的紀錄直接看跑 `wrangler dev` 的那個終端機即可，不必用這道。
+即時顯示**已經佈署的** Worker 近期紀錄。本機練習的紀錄直接看跑 `wrangler dev` 的那個終端機即可，不必用這道。

@@ -20,7 +20,7 @@
     {
       "id": "w4q3",
       "prompt": "索引的代價是？",
-      "choices": ["完全沒有代價", "多占空間，寫入時也要多維護這份目錄", "會關閉主鍵", "會把 SQL injection 打開"],
+      "choices": ["完全沒有代價", "多占空間，寫入時也要多維護這份索引", "會關閉主鍵", "會把 SQL injection 打開"],
       "answer": 1,
       "explain": "索引加速查找與排序，但不是免費的。加在你真的會用到的欄位。"
     },
@@ -36,7 +36,7 @@
       "prompt": "HttpOnly cookie 主要擋住誰？",
       "choices": ["網頁裡的 JavaScript 讀取這份 cookie", "所有的 HTTPS", "D1 的 SELECT", "終端機的 cd"],
       "answer": 0,
-      "explain": "HttpOnly 讓腳本讀不到手環。它不是加密本身，也不是資料庫權限。"
+      "explain": "HttpOnly 讓網頁裡的 JavaScript 讀不到這個 cookie。它不是加密本身，也不是資料庫權限。"
     },
     {
       "id": "w4q6",
@@ -61,7 +61,7 @@
     },
     {
       "id": "w4q9",
-      "prompt": "登入手環比較適合放在？",
+      "prompt": "登入權杖（session）比較適合放在？",
       "choices": ["KV，用權杖當鍵，並設定過期", "每一則留言的 body", "Git 倉庫", "CSS 檔"],
       "answer": 0,
       "explain": "KV 適合用鍵找出一份小資料。過期後 get 得到 null，就當成未登入。"
